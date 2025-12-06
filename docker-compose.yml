@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: phone_address_redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "no"]  # для тестового достаточно без персистентности
+
+  api:
+    build: .
+    container_name: phone_address_api
+    depends_on:
+      - redis
+    environment:
+      # внутри докер-сети Redis доступен по имени сервиса
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_DB: 0
+    ports:
+      - "8000:8000"

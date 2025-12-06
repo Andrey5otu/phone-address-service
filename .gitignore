@@ -1,0 +1,25 @@
+# виртуалки
+venv/
+.venv/
+
+# питоновский кеш
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# логи
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# env-файлы (если потом появятся)
+.env
+*.env
+
+# прочий кеш
+.mypy_cache/
+.pytest_cache/
+.cache/
